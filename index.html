@@ -257,6 +257,118 @@
 
   @keyframes revealCard { from { opacity: 0; transform: translateY(15px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .hidden { display: none !important; }
+
+  /* ===== Обновлённый интерфейс: мобильная игровая панель ===== */
+  :root { color-scheme: dark; --accent:#d7ad68; --accent2:#f0cf91; --panel:#17141b; --muted:#aaa2ad; }
+  body {
+    background: radial-gradient(ellipse at 50% -12%, #493126 0%, #211a20 38%, #100f13 78%);
+    color:#f5f0e8; padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  body::before {
+    background: radial-gradient(circle at 8% 18%,rgba(215,173,104,.12),transparent 34%),
+                radial-gradient(circle at 95% 78%,rgba(135,56,65,.14),transparent 38%);
+  }
+  .container { max-width:520px; }
+  header { margin:8px 0 24px; }
+  h1 {
+    font-size:clamp(1.8rem,7vw,2.45rem); letter-spacing:2px; margin-bottom:8px;
+    background:linear-gradient(120deg,#f4d7a1,#c58c54 52%,#f0c6a0);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 5px 22px rgba(215,173,104,.2));
+  }
+  .subtitle { color:#c0b5aa; font-size:.78rem; letter-spacing:1.7px; text-transform:uppercase; }
+  .card {
+    background:linear-gradient(155deg,rgba(35,30,34,.97),rgba(22,19,23,.98));
+    border:1px solid rgba(215,173,104,.2); border-radius:24px;
+    padding:clamp(18px,5vw,26px); margin-bottom:16px;
+    box-shadow:0 18px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.045);
+    backdrop-filter:blur(18px);
+  }
+  .section-title { color:#e5bd7d; font-size:1rem; letter-spacing:.2px; }
+  .hint { color:#b1a7ad; font-size:.82rem; line-height:1.55; }
+  .mode-selector { gap:10px; margin-bottom:20px; }
+  .mode-btn {
+    min-height:116px; border-radius:18px; border:1px solid rgba(255,255,255,.09);
+    background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    color:#c8bdc2; font-size:.96rem; letter-spacing:.2px;
+  }
+  .mode-btn span.emoji { font-size:2rem; }
+  .mode-btn.active {
+    color:#fff4df; border-color:rgba(226,187,122,.8);
+    background:linear-gradient(145deg,rgba(173,117,61,.28),rgba(93,48,50,.24));
+    box-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 0 0 1px rgba(226,187,122,.12);
+  }
+  input[type="text"],input[type="number"],select {
+    min-height:50px; border-radius:14px; border:1px solid rgba(215,173,104,.24);
+    background:rgba(8,8,10,.52); color:#f5f0e8; padding:13px 15px;
+  }
+  input:focus,select:focus { border-color:#d7ad68; box-shadow:0 0 0 3px rgba(215,173,104,.13); }
+  .btn {
+    min-height:48px; border-radius:14px; padding:12px 17px;
+    font-size:.91rem; letter-spacing:.15px; transition:transform .18s,filter .18s,background .18s;
+  }
+  .btn:active,.mode-btn:active { transform:scale(.98); }
+  .btn-primary {
+    background:linear-gradient(135deg,#e1bd7c,#b77c49); color:#21170f;
+    box-shadow:0 7px 22px rgba(183,124,73,.22); font-weight:800;
+  }
+  .btn-primary:disabled { opacity:.38; }
+  .btn-ghost { background:rgba(215,173,104,.09); border:1px solid rgba(215,173,104,.25); color:#e7c895; }
+  .btn-danger { border-radius:11px; }
+  .btn-neutral { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); }
+  .btn-large { min-height:54px; border-radius:16px; }
+  .player-item {
+    min-height:58px; border-radius:14px; padding:10px 12px;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.065);
+  }
+  .player-number {
+    width:32px;height:32px;background:linear-gradient(135deg,#d6ad6d,#8c5b43);color:#21170f;
+  }
+  .player-name-text { font-size:.96rem; }
+  .reveal-progress { gap:8px; margin:4px 0 22px; }
+  .reveal-dot { width:30px;height:30px; border-color:rgba(255,255,255,.14); }
+  .reveal-dot.current { background:linear-gradient(135deg,#e1bd7c,#b77c49); color:#20170f; box-shadow:0 0 18px rgba(215,173,104,.28); }
+  .reveal-dot.done { background:linear-gradient(135deg,#668b6b,#3f6b4b); }
+  .reveal-name { font-size:1.45rem; margin-bottom:8px; }
+  .reveal-instruction { color:#c1b7bd; font-size:.88rem; }
+  .flip-card { max-width:260px; margin:8px auto 20px; }
+  .flip-face { border-radius:22px; }
+  .flip-back {
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 10px,transparent 10px 20px),linear-gradient(145deg,#3b3030,#1c191e);
+    border:1px solid rgba(224,184,119,.48); box-shadow:0 18px 44px rgba(0,0,0,.45),inset 0 0 42px rgba(215,173,104,.08);
+  }
+  .flip-back .qmark {
+    background:linear-gradient(135deg,#f0d49f,#b77c49); -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 20px rgba(215,173,104,.25));
+  }
+  .flip-front { border:1px solid rgba(255,255,255,.18); }
+  .front-mafia { background:linear-gradient(145deg,#7c3038,#3e171e); }
+  .front-citizen { background:linear-gradient(145deg,#315879,#172d43); }
+  .front-doctor { background:linear-gradient(145deg,#35684b,#173b2a); }
+  .front-detective { background:linear-gradient(145deg,#55406f,#2b203e); }
+  .front-spy { background:linear-gradient(145deg,#69418a,#2b1d3e); }
+  .front-location { background:linear-gradient(145deg,#536575,#263744); }
+  .timer-circle { width:168px;height:168px; }
+  .timer-inner { width:146px;height:146px;background:#211c22; }
+  .pass-title { color:#e7c58f; }
+  .host-panel-warning { background:rgba(215,173,104,.09); border-color:rgba(215,173,104,.28); color:#e9c98e; border-radius:16px; }
+  .warning-note { border-radius:14px; }
+  .result-card { border-radius:15px; background:linear-gradient(145deg,#292329,#1d191e); }
+  .result-screen { padding:24px 4px; }
+  .result-title { letter-spacing:-.3px; }
+  button:focus-visible,.flip-card:focus-visible { outline:2px solid #f0cf91; outline-offset:3px; }
+  @media(max-width:380px) {
+    body { padding-left:10px; padding-right:10px; }
+    .card { padding:17px 14px; border-radius:20px; }
+    .mode-btn { min-height:104px; }
+    .input-row { gap:7px; }
+    .actions-row .btn { min-width:0; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+  }
+
 </style>
 </head>
 <body>
@@ -293,7 +405,7 @@
       <div class="section-title" style="margin-top: 16px;">
         <span class="icon">👥</span> Игроки <span class="count-badge" id="playerCount">0 / 5</span>
       </div>
-      <p class="hint">От 2 до 5 игроков. Каждый по очереди скрытно вскроет свою роль.</p>
+      <p class="hint">От 2 до 5 игроков. Ведущий задаёт состав, игроки по очереди смотрят свои роли.</p>
     </div>
 
     <div id="spySetupFields" class="hidden">
@@ -465,7 +577,7 @@
       <div class="result-icon" style="animation: none;">😢</div>
       <div class="result-title" style="color: #64b5f6;">Игра продолжается!</div>
       <div class="result-text" id="continueText">
-        Шпион всё ещё среди вас. <br> Приготовьтесь к новому раунду с новой локацией!
+        Шпион всё ещё среди вас. <br> Приготовьтесь к следующему раунду с новой локацией!
       </div>
       <button class="btn btn-primary btn-large" id="continueGameBtn">🔄 Продолжить игру</button>
     </div>
@@ -545,7 +657,7 @@ function switchMode(mode) {
   if (mode === 'mafia') {
     $('modeMafiaBtn').classList.add('active');
     $('mainTitle').textContent = '🎭 МАФИЯ';
-    $('mainSubtitle').textContent = 'Тайные роли · до 6 участников';
+    $('mainSubtitle').textContent = 'Тайные роли · 2–5 игроков + ведущий';
   } else {
     $('modeSpyBtn').classList.add('active');
     $('mainTitle').textContent = '🕵️ ШПИОН';
@@ -715,11 +827,15 @@ function startMafia() {
 
 // ================= ШПИОН =================
 function startSpyRound() {
+  state.spyTimeMinutes = Math.max(1, Math.min(60, parseInt($('spyTimeInput').value, 10) || 2));
   const n = state.activePlayers.length;
   
   if (n <= state.spyCount) {
-    alert("Шпионы победили! Их больше некому выгонять.");
-    goHome();
+    $('elimResultIcon').textContent = '🕵️';
+    $('elimResultTitle').textContent = 'Шпионы победили!';
+    $('elimResultTitle').style.color = '#ff7088';
+    $('elimResultText').textContent = 'Шпионов осталось не меньше, чем остальных игроков.';
+    showScreen('eliminationResultCard');
     return;
   }
 
@@ -890,17 +1006,23 @@ $('eliminateBtn').addEventListener('click', () => {
 
   state.activePlayers = state.activePlayers.filter(p => p !== eliminatedName);
 
-  if (playerObj.roleKey === 'spy') {
+  const remainingSpies = state.assignments.filter(a => a.roleKey === 'spy' && state.activePlayers.includes(a.name)).length;
+  if (playerObj.roleKey === 'spy' && remainingSpies === 0) {
     $('elimResultIcon').textContent = '🎉';
-    $('elimResultTitle').textContent = 'Выгнали шпиона!';
+    $('elimResultTitle').textContent = 'Город победил!';
     $('elimResultTitle').style.color = '#66bb6a';
-    $('elimResultText').innerHTML = `Поздравляем, команда вычислила шпиона и победила!<br>Локация была: <strong>${state.currentLocation}</strong><br>Шпионом был(а): <strong>${escapeHtml(eliminatedName)}</strong>`;
+    $('elimResultText').innerHTML = `Вы вычислили всех шпионов. Локация: <strong>${escapeHtml(state.currentLocation)}</strong><br>Последний изгнанный шпион: <strong>${escapeHtml(eliminatedName)}</strong>`;
+    showScreen('eliminationResultCard');
+  } else if (state.activePlayers.length <= remainingSpies) {
+    $('elimResultIcon').textContent = '🕵️';
+    $('elimResultTitle').textContent = 'Шпионы победили!';
+    $('elimResultTitle').style.color = '#ff7088';
+    $('elimResultText').innerHTML = `Шпионов осталось не меньше, чем остальных игроков. Локация: <strong>${escapeHtml(state.currentLocation)}</strong>`;
     showScreen('eliminationResultCard');
   } else {
-    $('elimResultIcon').textContent = '😢';
-    $('elimResultTitle').textContent = 'Это был мирный житель!';
-    $('elimResultTitle').style.color = '#64b5f6';
-    $('continueText').innerHTML = `Выгнали <strong>${escapeHtml(eliminatedName)}</strong>, но он оказался не шпионом.<br>Игра продолжается. Шпион всё ещё среди вас!`;
+    $('continueText').innerHTML = playerObj.roleKey === 'spy'
+      ? `Выгнали одного шпиона, но остальные ещё в игре. Раунд продолжается!`
+      : `Выгнали <strong>${escapeHtml(eliminatedName)}</strong>, но это был не шпион. Шпионы всё ещё среди вас!`;
     showScreen('continueCard');
   }
 });
@@ -917,7 +1039,7 @@ $('skipEliminationBtn').addEventListener('click', () => {
 // ================= ШПИОН: НОВЫЙ РАУНД (ИГРА ПРОДОЛЖАЕТСЯ) =================
 $('continueGameBtn').addEventListener('click', () => {
   state.round++;
-  // currentLocation не сбрасывается, чтобы локация осталась той же!
+  state.currentLocation = '';
   startSpyRound();
 });
 
